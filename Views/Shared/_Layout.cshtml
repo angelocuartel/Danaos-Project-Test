@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - DanaosProjectTest.MVC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header bg-light shadow-sm">
+        <div class="container-fluid px-4 py-3 d-flex align-items-center justify-content-between">
+            <a class="brand" asp-area="" asp-controller="Home" asp-action="Index">Danaos</a>
+            <nav class="nav">
+                <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Students">Students</a>
+                <a class="nav-link" asp-area="" asp-controller="Home" asp-action="CoursesChart">Courses</a>
+            </nav>
+        </div>
+    </header>
+    <main class="site-main">
+        <div class="container-lg px-4 py-5">
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="site-footer text-center py-4">
+        <div class="container">
+            <small>&copy; 2026 Danaos Test</small>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

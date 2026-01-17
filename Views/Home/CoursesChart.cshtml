@@ -1,0 +1,35 @@
+@{
+    ViewData["Title"] = "Course Averages Chart";
+}
+<div class="card-modern mx-auto" style="max-width:900px">
+    <h3 class="mb-3">Average Grade per Course</h3>
+    <div style="height:320px">
+        <canvas id="chartCanvas" width="600" height="300"></canvas>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        async function loadChart() {
+            const res = await fetch('/api/courses/averages');
+            const data = await res.json();
+            const labels = data.map(d => d.courseName);
+            const values = data.map(d => d.average);
+            const ctx = document.getElementById('chartCanvas').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Average Grade',
+                        data: values,
+                        backgroundColor: 'rgba(54, 162, 235, 0.6)'
+                    }]
+                },
+                options: { scales: { y: { beginAtZero: true, max: 100 } } }
+            });
+        }
+        loadChart();
+    </script>
+}

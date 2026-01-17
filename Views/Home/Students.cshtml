@@ -1,0 +1,53 @@
+@{
+    ViewData["Title"] = "Students Averages";
+}
+
+<div class="card-modern mx-auto" style="max-width:900px">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0">Students Average Grades</h3>
+        <div>
+            <button id="loadBtn" class="btn btn-primary">Load</button>
+            <button id="exportBtn" class="btn btn-outline-secondary ms-2">Export</button>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table" id="studentsTable">
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Average</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <script>
+
+        document.getElementById('loadBtn').addEventListener('click', async () =>{
+              const res = await fetch('/api/students/averages');
+            const data = await res.json();
+            const tbody = document.querySelector('#studentsTable tbody');
+            tbody.innerHTML = '';
+            data.forEach(r => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${r.studentName}</td><td>${(r.average).toFixed(2)}</td>`;
+                tbody.appendChild(tr);
+            });
+        });
+
+        document.getElementById('exportBtn').addEventListener('click', async () => {
+            const res = await fetch('/api/students/averages');
+            const data = await res.json();
+            const ws = XLSX.utils.json_to_sheet(data.map(d => ({ Student: d.studentName, Average: d.average })));
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Students');
+            XLSX.writeFile(wb, 'students_averages.xlsx');
+        });
+    </script>
+}

@@ -1,0 +1,30 @@
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#2563eb;
+}
+
+html{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; font-size:16px;}
+body{background:var(--bg); color:#0f172a; margin:0;}
+
+.site-header{background:transparent;}
+.site-header .brand{font-weight:700; font-size:1.125rem; color:var(--accent); text-decoration:none}
+.site-header .nav-link{color:#0f172a; opacity:.8; padding:.5rem 0.75rem}
+.site-header .nav-link:hover{opacity:1}
+
+.site-main{min-height:70vh}
+
+.card-modern{background:var(--card); border-radius:12px; box-shadow:0 6px 18px rgba(15,23,42,0.06); padding:1.25rem}
+
+table.table{background:transparent}
+table.table thead th{border-bottom:0; color:var(--muted); font-weight:600}
+
+.btn-primary{background:var(--accent); border-color:var(--accent)}
+
+.site-footer{color:var(--muted); background:transparent}
+
+/* responsive */
+@media (max-width:576px){
+  .site-header .nav{display:none}
+}
