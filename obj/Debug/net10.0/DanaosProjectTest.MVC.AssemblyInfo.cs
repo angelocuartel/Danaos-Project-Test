@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DanaosProjectTest.MVC")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5995e8aebe3609016a0fe61f364f73d2f21f2de8")]
 [assembly: System.Reflection.AssemblyProductAttribute("DanaosProjectTest.MVC")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DanaosProjectTest.MVC")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
